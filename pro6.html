@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #d3d3d3;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Student details at top left */
+
+.student-details {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    color: #1e202e;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Calculator */
+
+.container {
+    background: #1e202e;
+    width: 400px;
+    margin: 28px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin: 12px 0 38px;
+    font-size: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+    border-radius: 13px;
+    border: none;
+    background: #10121a;
+    color: white;
+    font-size: 22px;
+    text-align: right;
+    outline: none;
+}
+
+input::placeholder {
+    color: gray;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+button {
+    padding: 19px 0;
+    background: #343644;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #454858;
+}
+
+.operator {
+    background: #272a39;
+}
+
+.operator:hover {
+    background: #3b4055;
+}
+
+.equal {
+    background: #3268f5;
+}
+
+.equal:hover {
+    background: #2455d5;
+}
+
+#result {
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Student Name and USN -->
+
+<div class="student-details">
+    <b>Name:</b> Marikeeri Bhavitha<br>
+    <b>USN:</b> 1BI24CS120
+</div>
+
+<!-- Calculator -->
+
+<div class="container">
+
+    <h2>Simple Calculator</h2>
+
+    <input id="a" type="number" placeholder="First number">
+
+    <input id="b" type="number" placeholder="Second number">
+
+    <div class="buttons">
+
+        <button onclick="cal('sqrt')">√</button>
+        <button onclick="cal('square')">x²</button>
+        <button onclick="setOperation('%')" class="operator">%</button>
+        <button onclick="clearAll()" class="operator">AC</button>
+
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button onclick="setOperation('/')" class="operator">÷</button>
+
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button onclick="setOperation('*')" class="operator">×</button>
+
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button onclick="setOperation('-')" class="operator">−</button>
+
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button onclick="calculate()" class="equal">=</button>
+        <button onclick="setOperation('+')" class="operator">+</button>
+
+    </div>
+
+    <p id="result">Result:</p>
+
+</div>
+
+<script>
+
+var operation = "";
+var activeInput = "a";
+
+document.getElementById("a").addEventListener("focus", function() {
+    activeInput = "a";
+});
+
+document.getElementById("b").addEventListener("focus", function() {
+    activeInput = "b";
+});
+
+function appendNumber(num) {
+
+    var input = document.getElementById(activeInput);
+
+    if (num === "." && input.value.includes(".")) {
+        return;
+    }
+
+    input.value += num;
+}
+
+function setOperation(op) {
+    operation = op;
+}
+
+function calculate() {
+
+    var a = Number(document.getElementById("a").value);
+    var b = Number(document.getElementById("b").value);
+    var r;
+
+    if (document.getElementById("a").value === "" ||
+        document.getElementById("b").value === "") {
+
+        document.getElementById("result").innerHTML =
+        "Please enter both numbers";
+
+        return;
+    }
+
+    switch(operation) {
+
+        case '+': r = a + b; break;
+        case '-': r = a - b; break;
+        case '*': r = a * b; break;
+
+        case '/':
+            r = b == 0 ? "Cannot divide by zero" : a / b;
+            break;
+
+        case '%':
+            r = b == 0 ? "Cannot divide by zero" : a % b;
+            break;
+
+        default:
+            r = "Select an operator";
+    }
+
+    document.getElementById("result").innerHTML =
+    "Result: " + r;
+}
+
+function cal(op) {
+
+    var a = Number(document.getElementById("a").value);
+    var r;
+
+    if (document.getElementById("a").value === "") {
+
+        document.getElementById("result").innerHTML =
+        "Please enter first number";
+
+        return;
+    }
+
+    switch(op) {
+
+        case 'sqrt':
+            r = a < 0 ? "Invalid input" : Math.sqrt(a);
+            break;
+
+        case 'square':
+            r = a * a;
+            break;
+    }
+
+    document.getElementById("result").innerHTML =
+    "Result: " + r;
+}
+
+function clearAll() {
+
+    document.getElementById("a").value = "";
+    document.getElementById("b").value = "";
+
+    document.getElementById("result").innerHTML = "Result:";
+
+    operation = "";
+    activeInput = "a";
+}
+
+</script>
+
+</body>
+</html>
